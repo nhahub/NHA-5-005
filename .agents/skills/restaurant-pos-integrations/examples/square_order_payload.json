@@ -1,0 +1,54 @@
+{
+  "idempotency_key": "voicedine-order-a1b2c3d4-e5f6-7890",
+  "order": {
+    "location_id": "SQUARE_LOCATION_ID_789",
+    "reference_id": "PHONE-104",
+    "source": {
+      "name": "VoiceDine AI Phone Order"
+    },
+    "customer_id": "CUST_PHONE_3125550198",
+    "line_items": [
+      {
+        "name": "Classic Burger",
+        "quantity": "2",
+        "base_price_money": {
+          "amount": 1299,
+          "currency": "USD"
+        },
+        "modifiers": [
+          {
+            "name": "Add Cheddar Cheese",
+            "base_price_money": {
+              "amount": 150,
+              "currency": "USD"
+            }
+          }
+        ]
+      },
+      {
+        "name": "French Fries",
+        "quantity": "1",
+        "base_price_money": {
+          "amount": 450,
+          "currency": "USD"
+        }
+      }
+    ],
+    "pricing_options": {
+      "auto_apply_taxes": true
+    },
+    "fulfillments": [
+      {
+        "type": "PICKUP",
+        "state": "PROPOSED",
+        "pickup_details": {
+          "recipient": {
+            "display_name": "Phone Customer",
+            "phone_number": "+13125550198"
+          },
+          "pickup_at": "2026-09-08T20:15:00Z"
+        }
+      }
+    ]
+  }
+}

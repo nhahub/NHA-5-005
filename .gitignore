@@ -1,14 +1,130 @@
+# ==============================================================================
+# VoiceDine Root .gitignore
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Environment Variables & Secrets (CRITICAL SECURITY)
+# ------------------------------------------------------------------------------
 .env
+.env.*
+*.env
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+!frontend/.env.example
+
+# ------------------------------------------------------------------------------
+# 2. Databases, SQLite, WAL & Journal Files
+# ------------------------------------------------------------------------------
 *.db
+*.db-shm
+*.db-wal
+*.db-journal
 *.sqlite
 *.sqlite3
-__pycache__/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-*.db-wal
-*.db-shm
-*.sqlite3-wal
-*.sqlite3-shm
-*.sqlite-wal
 *.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+restaurant_ai.db
+restaurant_ai.db*
+backend/restaurant_ai.db*
+
+# ------------------------------------------------------------------------------
+# 3. Python Bytecode & Cache Files
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# ------------------------------------------------------------------------------
+# 4. Virtual Environments
+# ------------------------------------------------------------------------------
+.venv/
+backend/.venv/
+venv/
+backend/venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# ------------------------------------------------------------------------------
+# 5. Node.js & Next.js Frontend
+# ------------------------------------------------------------------------------
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+frontend/out/
+build/
+frontend/build/
+dist/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ------------------------------------------------------------------------------
+# 6. Teamwork & Ephemeral Agent Metadata
+# (Preserves .agents/skills/ and .agents/rules/, ignores coordination run artifacts)
+# ------------------------------------------------------------------------------
+.agents/teamwork/*
+!.agents/teamwork/.gitkeep
+!.agents/teamwork/ORIGINAL_REQUEST.md
+!.agents/rules/
+!.agents/skills/
+
+# ------------------------------------------------------------------------------
+# 7. Operating System & Editor Metadata
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ------------------------------------------------------------------------------
+# 8. Temporary Files & Logs
+# ------------------------------------------------------------------------------
+*.log
+logs/
+tmp/
+temp/
+backend/voice_samples/
+graphify-out/cache/
+graphify-out/202*/
+graphify-out/.graphify_labels.json.sig
+
+# ------------------------------------------------------------------------------
+# 9. Local-Only Academic Artifacts (Kept on Disk, Excluded from Repo)
+# ------------------------------------------------------------------------------
+docs/
+infographic/

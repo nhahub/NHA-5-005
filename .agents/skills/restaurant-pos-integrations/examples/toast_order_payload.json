@@ -1,0 +1,44 @@
+{
+  "restaurantGuid": "toast-restaurant-guid-987654",
+  "diningOption": {
+    "guid": "toast-takeout-guid-1111"
+  },
+  "checks": [
+    {
+      "guid": "check-guid-5555",
+      "displayNumber": "PHONE-104",
+      "customer": {
+        "firstName": "John",
+        "lastName": "Caller",
+        "phone": "+13125550198"
+      },
+      "selections": [
+        {
+          "itemGroup": { "guid": "burgers-group-guid" },
+          "item": { "guid": "classic-burger-guid", "name": "Classic Burger" },
+          "price": 12.99,
+          "quantity": 2,
+          "modifiers": [
+            {
+              "name": "Add Cheddar Cheese",
+              "additionalPrice": 1.50
+            },
+            {
+              "name": "No Onions",
+              "additionalPrice": 0.00
+            }
+          ]
+        },
+        {
+          "itemGroup": { "guid": "sides-group-guid" },
+          "item": { "guid": "fries-guid", "name": "French Fries" },
+          "price": 4.50,
+          "quantity": 1,
+          "modifiers": []
+        }
+      ],
+      "payments": []
+    }
+  ],
+  "source": "VoiceDine AI Phone Receptionist"
+}

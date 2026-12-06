@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #f5f8fc;
+  --surface: #ffffff;
+  --surface-subtle: #eef4fb;
+  --border: #dce6f2;
+  --text: #17253a;
+  --muted: #66758a;
+  --blue: #4b7bec;
+  --blue-dark: #3865cd;
+  --blue-soft: #e7efff;
+  --teal: #278a7a;
+  --teal-soft: #e4f5f1;
+  --amber: #a86512;
+  --amber-soft: #fff3df;
+  --red: #b54e59;
+  --red-soft: #fce9eb;
+  --shadow: 0 8px 24px rgba(34, 67, 109, .08);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--text); font-family: 'Inter', system-ui, sans-serif; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+
+.app-shell { min-height: 100vh; display: flex; background: var(--canvas); }
+.app-sidebar { width: 244px; flex: 0 0 244px; padding: 20px 12px; border-right: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; position: relative; z-index: 20; }
+.app-brand { display: flex; align-items: center; gap: 10px; padding: 0 10px 22px; font-size: 18px; font-weight: 700; letter-spacing: -.03em; }
+.app-brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--blue); color: white; }
+.mobile-close, .mobile-menu { display: none; }
+.venue-picker { position: relative; padding: 0 4px 18px; }
+.venue-picker-button { width: 100%; border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text); display: flex; align-items: center; gap: 9px; padding: 10px; border-radius: 10px; text-align: left; }
+.venue-picker-button > span { min-width: 0; flex: 1; }
+.venue-picker-button small, .venue-menu small { color: var(--muted); display: block; font-size: 11px; font-weight: 500; }
+.venue-picker-button strong { display: block; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.venue-menu { position: absolute; inset: auto 4px auto; top: calc(100% - 14px); padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); z-index: 30; }
+.venue-menu button { border: 0; background: transparent; color: var(--text); text-align: left; width: 100%; padding: 8px; border-radius: 8px; font-size: 12px; }
+.venue-menu button:hover, .venue-menu button.selected { background: var(--blue-soft); color: var(--blue-dark); }
+.venue-menu .venue-add { color: var(--blue-dark); font-weight: 600; border-top: 1px solid var(--border); margin-top: 4px; border-radius: 0; }
+.app-navigation { display: grid; gap: 4px; }
+.app-navigation a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; color: var(--muted); border-radius: 9px; font-size: 13px; font-weight: 500; text-decoration: none; }
+.app-navigation a:hover { background: var(--surface-subtle); color: var(--text); }
+.app-navigation a.active { background: var(--blue-soft); color: var(--blue-dark); font-weight: 600; }
+.app-content { min-width: 0; flex: 1; }
+.app-header { min-height: 74px; padding: 16px 34px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(255,255,255,.88); }
+.app-header h1 { margin: 2px 0 0; font-size: 18px; letter-spacing: -.02em; }
+.eyebrow { margin: 0; color: var(--muted); font-size: 11px; font-weight: 600; }
+.primary-action, .btn-primary { border: 0; background: var(--blue); color: white; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 9px; text-decoration: none; font-size: 13px; font-weight: 600; box-shadow: none; }
+.primary-action:hover, .btn-primary:hover { background: var(--blue-dark); }
+main { padding: 28px 34px 40px; }
+
+@layer components {
+  .glass-card, .glass-card-hover { @apply rounded-xl border bg-white; border-color: var(--border); box-shadow: var(--shadow); }
+  .glass-card-hover { @apply transition-shadow hover:shadow-md; }
+  .input-dark { @apply w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none; border-color: var(--border); color: var(--text); }
+  .input-dark:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+  .btn-ghost { @apply rounded-lg px-3 py-2 text-sm; color: var(--muted); }
+  .btn-ghost:hover { background: var(--surface-subtle); color: var(--text); }
+  .status-pill { @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold; }
+  .status-draft { background: #edf0f4; color: #627085; }
+  .status-confirmed { background: var(--blue-soft); color: var(--blue-dark); }
+  .status-preparing { background: var(--amber-soft); color: var(--amber); }
+  .status-ready, .status-completed { background: var(--teal-soft); color: var(--teal); }
+  .status-cancelled, .status-failed { background: var(--red-soft); color: var(--red); }
+}
+
+/* Compatibility layer while existing workflow components are progressively simplified. */
+main .text-white, main .text-slate-100, main .text-slate-200, main .text-slate-300 { color: var(--text) !important; }
+main .text-slate-400, main .text-slate-500 { color: var(--muted) !important; }
+main .text-indigo-300, main .text-indigo-400 { color: var(--blue-dark) !important; }
+main .text-emerald-300, main .text-emerald-400 { color: var(--teal) !important; }
+main .text-amber-300, main .text-amber-400 { color: var(--amber) !important; }
+main .text-rose-300, main .text-rose-400 { color: var(--red) !important; }
+main .bg-white\/\[0\.02\], main .bg-white\/\[0\.03\], main .bg-white\/\[0\.04\], main .bg-white\/\[0\.05\] { background-color: var(--surface-subtle) !important; }
+main .border-white\/5, main .border-white\/10, main .border-indigo-500\/20 { border-color: var(--border) !important; }
+main .bg-indigo-950\/20, main .bg-indigo-950\/30, main .bg-emerald-950\/30 { background: var(--surface-subtle) !important; }
+main [class*="bg-[#"] { background-color: var(--surface) !important; }
+main .bg-gradient-to-r, main .bg-gradient-to-br, main .bg-gradient-to-b { background-image: none !important; }
+
+@media (max-width: 760px) {
+  .app-sidebar { position: fixed; inset: 0 auto 0 0; transform: translateX(-100%); transition: transform .2s ease; box-shadow: var(--shadow); }
+  .app-sidebar-open { transform: translateX(0); }
+  .mobile-close, .mobile-menu { display: inline-flex; border: 0; background: transparent; color: var(--muted); }
+  .mobile-close { margin-left: auto; }
+  .app-header { padding: 14px 18px; gap: 12px; }
+  .app-header .primary-action { padding: 9px; font-size: 0; }
+  .app-header .primary-action svg { margin: 0; }
+  main { padding: 20px 16px 32px; }
+}
